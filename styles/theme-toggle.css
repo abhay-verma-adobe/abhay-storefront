@@ -1,0 +1,82 @@
+/* Theme toggle button (sits in header .nav-tools, sized by .nav-tools-wrapper>button) */
+header nav .nav-tools button.nav-theme-button {
+  position: relative;
+  font-size: 0;
+}
+
+header nav .nav-tools button.nav-theme-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: currentcolor;
+  mask: var(--theme-icon) center / 24px 24px no-repeat;
+}
+
+header nav .nav-tools button.nav-theme-button[data-icon='moon'] {
+  --theme-icon: url('../icons/moon.svg');
+}
+
+header nav .nav-tools button.nav-theme-button[data-icon='sun'] {
+  --theme-icon: url('../icons/sun.svg');
+}
+
+header nav .nav-tools button.nav-theme-button:focus-visible {
+  outline: 2px solid var(--color-brand-700);
+  outline-offset: 2px;
+}
+
+/* Dark theme: re-map the existing design tokens only */
+:root[data-theme='dark'],
+[data-theme='dark'] .dropin-design {
+  color-scheme: dark;
+  --color-brand-300: #a0a0a0;
+  --color-brand-500: #d0d0d0;
+  --color-brand-600: #e0e0e0;
+  --color-brand-700: #f0f0f0;
+  --color-neutral-50: #121212;
+  --color-neutral-100: #181818;
+  --color-neutral-200: #1f1f1f;
+  --color-neutral-300: #2e2e2e;
+  --color-neutral-400: #404040;
+  --color-neutral-500: #5c5c5c;
+  --color-neutral-600: #8a8a8a;
+  --color-neutral-700: #b0b0b0;
+  --color-neutral-800: #e4e4e4;
+  --color-neutral-900: #f5f5f5;
+  --color-positive-200: #1c2b1a;
+  --color-positive-500: #7fb078;
+  --color-positive-800: #8fc588;
+  --color-informational-200: #1d2038;
+  --color-informational-500: #6978d9;
+  --color-informational-800: #8f9cf0;
+  --color-warning-200: #33260f;
+  --color-warning-500: #e79f5c;
+  --color-warning-800: #f0a860;
+  --color-alert-200: #3a1e1e;
+  --color-alert-500: #db7070;
+  --color-alert-800: #e58a8a;
+  --color-opacity-16: rgb(0 0 0 / 16%);
+  --color-opacity-24: rgb(0 0 0 / 24%);
+}
+
+/* Header tool icons are CSS background images (cannot use currentColor) */
+:root[data-theme='dark'] header nav .nav-tools button.nav-cart-button,
+:root[data-theme='dark'] header nav .nav-tools button.nav-wishlist-button,
+:root[data-theme='dark'] header nav .nav-tools button.nav-search-button {
+  filter: invert(1);
+}
+
+/* Hardcoded colors in the header */
+:root[data-theme='dark'] #auth-combine-wrapper {
+  background-color: var(--color-neutral-50);
+}
+
+:root[data-theme='dark'] .dropdown-wrapper.nav-tools-wrapper .nav-auth-menu-panel .authenticated-user-menu li > a:hover,
+:root[data-theme='dark'] .dropdown-wrapper.nav-tools-wrapper .nav-auth-menu-panel .authenticated-user-menu li > .logoutButton:hover {
+  background-color: var(--color-neutral-300);
+}
+
+/* Account icon is an inline SVG with a hardcoded stroke="#000000" (header.js) */
+:root[data-theme='dark'] header nav .nav-tools .nav-dropdown-button svg g {
+  stroke: var(--color-brand-700);
+}

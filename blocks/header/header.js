@@ -14,6 +14,7 @@ import {
 } from '../../scripts/commerce.js';
 
 import renderSellerAssistedBuyingBanner from './renderSellerAssistedBuyingBanner.js';
+import { initThemeToggle } from '../../scripts/theme-toggle.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -598,6 +599,9 @@ export default async function decorate(block) {
   }
 
   authButton.addEventListener('click', () => toggleAuthPanel(!authPanel.classList.contains('nav-tools-panel--show')));
+
+  /** Theme toggle (light/dark) */
+  initThemeToggle(navTools);
 
   authLogoutButton.addEventListener('click', async () => {
     const { revokeCustomerToken } = await import('@dropins/storefront-auth/api.js');

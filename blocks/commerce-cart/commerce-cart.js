@@ -9,6 +9,7 @@ import {
   provider as UI,
 } from '@dropins/tools/components.js';
 
+
 // Dropin Containers
 import CartSummaryList from '@dropins/storefront-cart/containers/CartSummaryList.js';
 import OrderSummary from '@dropins/storefront-cart/containers/OrderSummary.js';
@@ -27,6 +28,11 @@ import { publishShoppingCartViewEvent } from '@dropins/storefront-cart/api.js';
 // Modal and Mini PDP
 import createMiniPDP from '../../scripts/components/commerce-mini-pdp/commerce-mini-pdp.js';
 import createModal from '../modal/modal.js';
+
+
+// Free Shipping Message
+import createFreeShippingMessage from './free-shipping.js';
+
 
 // Initializers
 import '../../scripts/initializers/cart.js';
@@ -188,6 +194,11 @@ export default async function decorate(block) {
       enableRemoveItem: enableRemoveItem === 'true',
       undo: undo === 'true',
       slots: {
+        // Cart summary heading slot (CartSummaryList has no "Header" slot)
+        Heading: (ctx) => {
+          ctx.appendChild(createFreeShippingMessage());
+        },
+
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');

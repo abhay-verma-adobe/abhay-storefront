@@ -1,0 +1,19 @@
+.cart__free-shipping-message {
+  padding: 12px;
+  margin-bottom: 12px;
+  background-color: var(--color-positive-200, #e8f5e9);
+  color: #256029;
+  border: 1px solid var(--color-positive-500, #7fb078);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+:root[data-theme='dark'] .cart__free-shipping-message {
+  color: var(--color-positive-800);
+}
+
+.cart__free-shipping-message[hidden] {
+  display: none;
+}

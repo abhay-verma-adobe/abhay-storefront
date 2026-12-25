@@ -903,3 +903,83 @@ body:has(.seller-assisted-buying-banner) {
     display: inline-block;
   }
 }
+
+/* Narrow phones: keep the collapsed bar from clipping its tools.
+   Account and theme toggle stay in the DOM and remain available in the expanded menu. */
+@media (max-width: 480px) {
+  header nav:not([aria-expanded='true']) {
+    gap: 0 var(--spacing-xsmall);
+  }
+
+  header nav:not([aria-expanded='true']) .nav-tools {
+    gap: var(--spacing-xxsmall);
+  }
+
+  header nav:not([aria-expanded='true']) .nav-tools .dropdown-wrapper,
+  header nav:not([aria-expanded='true']) .nav-tools .theme-wrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  header nav:not([aria-expanded='true']) .nav-tools .search-wrapper {
+    display: none;
+  }
+}
+
+/* Expanded drawer, narrow screens: a long "Hi, name" must not push the theme toggle out */
+@media (max-width: 480px) {
+  header nav[aria-expanded='true'] .nav-tools .dropdown-wrapper {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  header nav[aria-expanded='true'] .nav-tools .dropdown-wrapper .nav-dropdown-button:not(:has(svg)) {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Foldable / large phones: let the expanded drawer use the available width */
+@media (min-width: 400px) and (max-width: 480px) {
+  header {
+    --nav-drawer-width: min(360px, calc(100vw - 52px));
+  }
+
+  header .nav-wrapper.active,
+  header .nav-wrapper:has(nav[aria-expanded='true']) {
+    width: var(--nav-drawer-width);
+  }
+
+  header nav[aria-expanded='true'] {
+    width: var(--nav-drawer-width);
+  }
+
+  header nav[aria-expanded='true'] .nav-tools {
+    box-sizing: border-box;
+    width: var(--nav-drawer-width);
+    justify-content: space-between;
+    gap: var(--spacing-xsmall);
+  }
+
+  header .nav-wrapper.active nav .nav-hamburger button,
+  header .nav-wrapper:has(nav[aria-expanded='true']) nav .nav-hamburger button {
+    left: calc(var(--nav-drawer-width) - 52px);
+  }
+
+  header nav[aria-expanded='true'] .nav-sections {
+    padding-bottom: 72px;
+  }
+
+  header nav .nav-sections ul li {
+    padding: 12px 0;
+  }
+
+  header nav .nav-sections ul>li.nav-drop .submenu-header,
+  header nav .nav-sections ul>li.nav-drop .submenu-header hr {
+    width: var(--nav-drawer-width);
+  }
+}
